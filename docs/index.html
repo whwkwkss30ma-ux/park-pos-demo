@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>森のアドベンチャーパーク 業務アプリ（デモ）</title>
+<style>
+:root{--bg:#f5f0eb;--card:#fff;--ink:#1d2a14;--sub:#5c6656;--accent:#2d5016;--line:#e2dacf}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hiragino Sans','Noto Sans JP',system-ui,sans-serif;line-height:1.7}
+.wrap{max-width:880px;margin:0 auto;padding:40px 16px 56px}
+h1{font-size:clamp(22px,5vw,30px);margin:0 0 6px;letter-spacing:.02em}
+.lead{color:var(--sub);margin:0 0 28px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column}
+.card h2{margin:0 0 4px;font-size:19px}
+.card .tag{font-size:12px;color:var(--sub);margin-bottom:10px}
+.card ul{margin:0 0 16px;padding-left:1.1em;font-size:14px;color:#333}
+.card a.open{margin-top:auto;display:block;text-align:center;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:12px;border-radius:10px}
+.card a.open:active{transform:translateY(1px)}
+section.note{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;font-size:14px}
+section.note h3{margin:0 0 6px;font-size:15px}
+section.note p{margin:4px 0}
+footer{margin-top:24px;font-size:12px;color:var(--sub)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>森のアドベンチャーパーク 業務アプリ</h1>
+  <p class="lead">アウトドア施設の受付で毎日使っていたレジと予約管理を、架空の施設名に置き換えたデモ版です。スマートフォンでもそのまま操作できます。</p>
+
+  <div class="grid">
+    <div class="card">
+      <h2>POSレジ</h2>
+      <div class="tag">タブレット受付用のレジ</div>
+      <ul>
+        <li>日帰り・宿泊・物販・レンタルの会計</li>
+        <li>町民割引・宿泊者割引・団体割引、予約サイト経由（支払済み）の自動判定</li>
+        <li>現金のお釣り計算、返金・返品、レジ締めの過不足チェック</li>
+        <li>日別・商品別・割引区分別の集計</li>
+        <li>利用時間の終了時刻計算（施設ごとの営業時間に対応）</li>
+      </ul>
+      <a class="open" href="pos/">レジを開く</a>
+    </div>
+    <div class="card">
+      <h2>予約メモ</h2>
+      <div class="tag">複数端末で共有する予約一覧</div>
+      <ul>
+        <li>日帰り・宿泊の予約一覧とカレンダー</li>
+        <li>予約サイトのCSV取込（施設の取り違え検知・キャンセル反映）</li>
+        <li>備考からレンタル品と数量を自動で読み取り</li>
+        <li>部屋準備・会計・案内・チェックアウトの進捗チェック</li>
+        <li>当日の受付用シートの印刷</li>
+      </ul>
+      <a class="open" href="yoyaku/">予約メモを開く</a>
+    </div>
+  </div>
+
+  <section class="note">
+    <h3>このデモについて</h3>
+    <p>・データはお使いのブラウザの中だけに保存され、どこにも送信されません。自由に操作して構いません。</p>
+    <p>・本番では Google スプレッドシート（Apps Script）と同期し、複数の端末で売上・予約を共有していました。デモではこの同期を切っています。</p>
+    <p>・構成：HTML / CSS / JavaScript の単一ファイル（フレームワーク・ビルド不要）、GitHub Pages で配信、Google Apps Script で集計・報告書を自動作成。</p>
+  </section>
+
+  <footer>施設名・商品名・人名はすべて架空のものです。</footer>
+</div>
+</body>
+</html>
